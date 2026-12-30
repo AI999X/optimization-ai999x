@@ -56,6 +56,8 @@ def _tex_e(s: str) -> str:
 def _fmt(x) -> str:
     if isinstance(x, bool) or not isinstance(x, (int, float)):   # a structured input echoed as written ([1 2; 3 4])
         return str(x)
+    if isinstance(x, int):        # an exact whole number keeps every digit (Pell d = 61: x = 1766319049, not 1.76632e+09)
+        return str(x)
     return f"{x:.6g}"
 
 
